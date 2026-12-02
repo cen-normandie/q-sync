@@ -76,6 +76,7 @@ if (in_array($_SESSION['email'], $admins)) {
                                     <th>Personne</th>
                                     <th>observations.gpkg</th>
                                     <th>n2k.gpkg</th>
+                                    <th>w_.gpkg</th>
                                     <th>flore</th>
                                     <th>faune</th>
                                     <th>flore polygone</th>
@@ -92,6 +93,7 @@ if (in_array($_SESSION['email'], $admins)) {
                             <button id="import_flore" type="button" class="btn btn-outline-success btn-sm m-2" ><i class="fas fa-file-import px-1 fs-5"></i> Import Flore</button>
                             <button id="import_cc" type="button" class="btn btn-outline-primary btn-sm m-2" ><i class="fas fa-file-import px-1 fs-5"></i> Import Carré Contact</button>
                             <button id="import_n2k" type="button" class="btn btn-outline-danger btn-sm m-2" ><i class="fas fa-file-import px-1 fs-5"></i> Import N2K</button>
+                            <button id="import_w_" type="button" class="btn btn-outline-info btn-sm m-2" ><i class="fas fa-file-import px-1 fs-5"></i> Import Travaux (w_)</button>
                         </div>
                         <div class="d-flex w-100 bg-dark text-light flex-grow-1 p-2">
                         </div>
@@ -151,7 +153,7 @@ if (in_array($_SESSION['email'], $admins)) {
 <!-- general.js -->
 <script type="text/javascript" src="js/general/general.js" ></script>
 <!-- Empty.js -->
-<script type="text/javascript" src="js/imports.js" ></script>
+<script type="text/javascript" src="js/imports.js?v=<?php echo filemtime('js/imports.js'); ?>" ></script>
 <script type="text/javascript">
 
 

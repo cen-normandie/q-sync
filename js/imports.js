@@ -47,6 +47,7 @@ function load_qsync () {
                     qsync_liste[ele].personne, 
                     qsync_liste[ele].observations_gpkg,
                     qsync_liste[ele].n2k_gpkg,
+                    qsync_liste[ele].w_gpkg,
                     qsync_liste[ele].flore,
                     qsync_liste[ele].faune,
                     qsync_liste[ele].flore_polygone,
@@ -132,6 +133,23 @@ $('#import_cc').on('click', function() {
 $('#import_n2k').on('click', function() {
     $.ajax({
         url      : "php/ajax/imports/imports_n2k.js.php",
+        data     : {},
+        method   : "POST",
+        dataType : "text",
+        async    : true,
+        error    : function(request, error) { alert("Erreur : responseText: "+request.responseText);change_load();},
+        success  : function(data) {
+            change_load();
+            $('#console').empty();
+            $('#console').append( "<p>"+data+"</p>" );
+            file_scan ('console');
+            }
+    });
+});
+
+$('#import_w_').on('click', function() {
+    $.ajax({
+        url      : "php/ajax/imports/imports_w_.js.php",
         data     : {},
         method   : "POST",
         dataType : "text",
